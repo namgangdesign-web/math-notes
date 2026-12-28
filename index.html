@@ -1,0 +1,326 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ffffff"><title>중학 수학 · 개념 교재</title><style>
+:root{--ink:#24322a;--muted:#5d6f62;--accent:#5A7A60;--accent-dark:#395840;--pale:#D8EAD8;--bg:#f9fbf8;--line:#dce5dc;--white:#fff;--blue:#5A7A60;--gold:#edc867;--radius:16px}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR",system-ui,sans-serif;font-size:16px;line-height:1.75;word-break:keep-all;overflow-wrap:break-word;letter-spacing:-.025em}
+button,input{font:inherit}button{cursor:pointer;color:inherit;-webkit-tap-highlight-color:transparent}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #86a68c;outline-offset:3px}
+.wrap{max-width:820px;margin:auto;padding:0 24px}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.header-content{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:19px;padding-bottom:17px}
+.brand{font-weight:760;font-size:18px;letter-spacing:-.04em;line-height:1.3}
+.grade{font-size:12px;color:var(--muted);font-weight:600;letter-spacing:0}
+.header-tag{font-size:12px;color:var(--muted);font-weight:600;white-space:nowrap}
+.hero{padding-top:34px;padding-bottom:26px}
+.crumb{font-size:12px;color:var(--accent);font-weight:700;letter-spacing:.03em;margin:0 0 9px}
+h1{font-size:clamp(29px,6vw,40px);line-height:1.26;letter-spacing:-.06em;margin:0 0 9px;font-weight:800}
+.subtitle{margin:0;color:var(--muted);font-size:14px}
+nav{position:sticky;top:0;background:var(--bg);z-index:5;border-bottom:1px solid var(--line)}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tab{border:0;background:transparent;padding:15px 5px 13px;border-bottom:3px solid transparent;font-weight:650;font-size:15px;color:var(--muted);white-space:nowrap}
+.tab[aria-selected=true]{color:var(--accent-dark);border-bottom-color:var(--accent)}
+main{padding-top:24px!important;padding-bottom:70px!important}
+.section-title{font-size:18px;font-weight:750;margin:0 0 13px;letter-spacing:-.04em}
+.lesson-index{background:white;border:1px solid var(--line);border-radius:var(--radius);padding:5px 17px;margin-bottom:22px}
+.index-row{display:flex;align-items:center;justify-content:space-between;background:transparent;border:0;border-bottom:1px solid #e9ede7;width:100%;text-align:left;padding:12px 0;font-size:14px;gap:12px}
+.index-row:last-child{border:0}.index-row>span:first-child{display:flex;align-items:center;gap:9px}.num{font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.02em}.go{color:#78877a;font-size:18px;font-weight:500}
+details.card{border:1px solid var(--line);border-radius:var(--radius);background:white;margin:0 0 15px;overflow:hidden;scroll-margin-top:72px}
+summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:20px 19px;gap:12px;line-height:1.4;font-size:17px;font-weight:750;letter-spacing:-.035em}
+summary::-webkit-details-marker{display:none}
+summary .title-group{display:flex;align-items:baseline;gap:10px}
+.chev{width:10px;height:10px;flex:0 0 10px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin-right:4px;transition:transform .15s}
+details[open] .chev{transform:rotate(225deg);margin-top:7px}
+details[open] summary{border-bottom:1px solid var(--line);background:#fcfdfb}
+.card-body{padding:19px}
+h3{margin:0 0 9px;font-size:17px;line-height:1.5;letter-spacing:-.04em}
+h3:not(:first-child){margin-top:25px}
+p{margin:0 0 12px}.meaning{color:var(--muted);font-size:14px;margin-bottom:7px}.definition{font-weight:650;margin-bottom:12px}
+strong{font-weight:750}.note{background:var(--pale);border-radius:10px;padding:14px 15px;margin:14px 0;line-height:1.65;color:var(--accent-dark)}.note:last-child{margin-bottom:0}
+.diagram{border:1px solid var(--line);border-radius:12px;padding:14px;margin:15px 0 16px;background:#fcfdfb}.caption{font-size:13px;color:var(--muted);text-align:center;margin:7px 0 0;line-height:1.5}
+.arrays{display:flex;gap:12px;justify-content:space-around;align-items:flex-start;flex-wrap:wrap}
+.array-item{text-align:center;flex:1;min-width:92px;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px;font-weight:650}
+.dot-row{display:flex;gap:5px;justify-content:center;align-items:center;margin:3px auto;border:1px solid #cbdcc9;background:#f2f7f1;border-radius:5px;padding:4px 6px;width:max-content}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--blue);display:inline-block;flex-shrink:0}.gold{background:var(--gold)}
+.formula{font-variant-numeric:tabular-nums;font-size:18px;font-weight:750;text-align:center;margin:10px 0;letter-spacing:.01em;line-height:1.6}
+.divider{height:1px;background:#e6ece4;margin:22px 0}
+.pills{display:flex;flex-wrap:wrap;gap:7px;align-items:center;justify-content:center}
+.pill{display:inline-grid;place-content:center;min-width:31px;height:33px;padding:0 8px;border:1px solid var(--line);background:white;border-radius:7px;font-size:14px;letter-spacing:0}
+.pill.on{background:#D8EAD8;border-color:#c3d7c1;color:var(--accent-dark);font-weight:750}
+.set-grid{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:6px;text-align:center}
+.set{border:1px solid var(--line);border-radius:8px;padding:9px 4px;background:white;line-height:1.5;font-size:12px;color:var(--muted)}
+.set b{font-size:15px;display:block;color:var(--ink);margin-top:5px}.set.shared{background:var(--pale);border-color:#c3d7c1}
+.bags{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.bag{border:1px solid #dbe4d9;background:white;padding:10px 4px 6px;text-align:center;border-radius:6px;line-height:1.3;font-size:12px;color:var(--muted)}.bag .dotbox{display:flex;justify-content:center;gap:5px;margin-bottom:6px}
+.multi{display:grid;grid-template-columns:60px 1fr;align-items:center;gap:10px;margin:6px 0}.multi span:first-child{font-size:13px;font-weight:650;color:var(--muted)}.multi .pills{justify-content:flex-start}
+.purchase{display:grid;gap:8px}.purchase-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:13px;font-weight:650}.pack{border:1px solid var(--line);background:white;color:var(--accent-dark);border-radius:6px;padding:6px 9px;font-weight:700}.purchase-total{margin-left:auto;white-space:nowrap}
+.prime-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.prime-tile{background:white;border:1px solid var(--line);border-radius:8px;padding:10px 5px;text-align:center;line-height:1.5;font-size:12px}.prime-tile b{display:block;margin-bottom:6px;font-size:14px}.prime-tile .dot-row{gap:3px;padding:3px;border:0;background:none}.prime-tile .dot{width:8px;height:8px}.prime-tile .shape{height:50px;display:grid;align-content:center}
+.tree{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:auto 24px auto 24px auto;max-width:285px;margin:0 auto;text-align:center;align-items:center;justify-items:center;position:relative}.node{height:42px;width:42px;display:grid;place-content:center;border:1px solid #cad8c8;border-radius:50%;font-weight:800;background:white;z-index:2}.node.prime{background:var(--pale);border-color:#719477;color:var(--accent-dark)}.branch{width:100%;height:24px;position:relative}.branch:before,.branch:after{content:"";position:absolute;width:50%;height:1px;background:#91a192;top:10px}.branch:before{left:3%;transform:rotate(-25deg)}.branch:after{right:3%;transform:rotate(25deg)}
+.answer{border-left:3px solid var(--accent);padding:10px 13px;margin:14px 0 0;background:var(--pale);border-radius:0 8px 8px 0;line-height:1.7;color:var(--accent-dark)}
+.answer b{font-weight:800}.answer div+div{margin-top:4px}
+.search{display:flex;margin-bottom:12px;gap:8px;align-items:center}.search input{width:100%;min-width:0;border:1px solid #cbd9c9;border-radius:12px;padding:12px 13px;color:var(--ink);background:white;font-size:16px}.clear{background:white;border:1px solid var(--line);border-radius:10px;padding:9px 12px;white-space:nowrap;font-size:13px}
+.result-info{color:var(--muted);font-size:13px;margin:0 0 13px}.term{background:white;border:1px solid var(--line);padding:17px 18px;margin:0 0 10px;border-radius:12px}.term h3{margin:0 0 3px;font-size:18px}.hanja{font-size:13px;color:var(--muted);font-weight:500;margin-left:6px}.term p{margin:7px 0 0}.term .meaning{font-size:14px}.term-ex{font-size:14px;color:var(--accent-dark);background:var(--pale);padding:10px 12px;border-radius:8px;margin-top:12px}
+.empty{text-align:center;padding:30px;color:var(--muted)}
+.example-card{background:white;border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:0 0 14px}.example-card h3{font-size:18px}.ex-question{font-weight:650;margin:10px 0 15px}.steps{margin:12px 0 0;padding-left:21px}.steps li{padding:4px 0}.example-card .answer{margin-top:16px}.panel[hidden]{display:none}
+footer{border-top:1px solid var(--line);padding:20px 0 35px;color:var(--muted);font-size:12px;text-align:center}
+@media(min-width:650px){.bags{grid-template-columns:repeat(6,1fr)}.card-body{padding:24px}.lesson-index{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}.index-row:nth-last-child(2){border:0}.example-card{padding:24px}}
+@media(max-width:430px){.wrap{padding-left:17px;padding-right:17px}.hero{padding-top:27px;padding-bottom:22px}.card-body{padding:15px}.diagram{padding:10px}.set-grid{gap:4px}.set{font-size:11px}.set b{font-size:14px}summary{padding:17px 15px;font-size:16px}.example-card{padding:17px}.purchase-total{margin-left:0}.tab{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* Book layout */
+:root{--bg:#fff;--ink:#26332a;--muted:#5e6d60;--accent:#5A7A60;--accent-dark:#395840;--pale:#D8EAD8;--line:#dce4da}
+body{line-height:1.77;background:white}
+.book-header{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:30}
+.book-header-inner{display:flex;align-items:center;gap:18px;padding:17px 28px;max-width:1280px;margin:auto;min-height:80px}
+.book-title{display:flex;align-items:baseline;gap:10px;font-size:30px;font-weight:800;line-height:1.15;letter-spacing:.025em}
+.book-title small{font-size:15px;letter-spacing:-.025em;font-weight:550;color:var(--muted)}
+.book-layout{display:grid;grid-template-columns:248px minmax(0,1fr);max-width:1280px;min-height:calc(100vh - 80px);margin:0 auto}
+.toc{position:sticky;top:80px;height:calc(100vh - 80px);overflow-y:auto;border-right:1px solid var(--line);padding:20px 14px 32px 20px;align-self:start;background:#fbfcfa}
+.toc-label{font-size:12px;letter-spacing:.025em;font-weight:700;color:var(--muted);padding:4px 10px 9px;margin:0}
+.semester-heading{font-weight:600;font-size:12px;color:var(--muted);padding:17px 10px 6px;margin:0}
+.unit{border-bottom:1px solid #e7ede5}
+.unit-toggle{width:100%;background:none;border:none;display:flex;gap:8px;align-items:center;padding:14px 9px;text-align:left;font-size:14px;line-height:1.45;font-weight:700;min-height:47px}
+.unit-toggle .arr{width:7px;height:7px;border-bottom:1.5px solid #748675;border-right:1.5px solid #748675;transform:rotate(-45deg);flex:0 0 7px}
+.unit-toggle[aria-expanded=true] .arr{transform:rotate(45deg);margin-top:-3px}
+.unit-toggle.active{color:var(--accent-dark)}
+.unit-lessons{padding:0 0 10px 15px}
+.unit-lessons[hidden]{display:none}
+.lesson-button{display:block;width:100%;text-align:left;border:0;background:transparent;border-radius:6px;padding:11px 11px;font-size:13px;line-height:1.5;color:var(--muted)}
+.lesson-button[aria-current=page]{background:#D8EAD8;color:var(--accent-dark);font-weight:750}
+.lesson-button .lesson-no{display:block;font-size:10px;letter-spacing:.03em;font-weight:650}
+.lesson-button:not([aria-current=page]):hover,.unit-toggle:hover{background:#f1f6ef}
+.pending-label{padding:7px 10px 6px;font-size:12px;color:#718072}
+.mobile-menu{display:none;border:0;background:none;font-weight:650;align-items:center;gap:7px;padding:9px 0;font-size:14px}
+.hamburger{display:grid;gap:4px;width:19px}.hamburger i{height:2px;background:var(--accent-dark);border-radius:2px}
+.close-toc{display:none}
+.scrim{display:none}
+.reader{min-width:0;padding:38px 48px 76px}
+.page-inner{max-width:740px;margin:0 auto}
+.breadcrumb{color:var(--accent);font-size:13px;font-weight:700;letter-spacing:.01em;margin-bottom:13px}
+.page-title{font-size:clamp(29px,4vw,40px);line-height:1.25;font-weight:800;margin:0 0 9px;letter-spacing:-.06em}
+.page-intro{color:var(--muted);font-size:15px;margin:0 0 28px}
+.book-index{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin:0 0 33px}
+.book-index a{display:flex;text-decoration:none;gap:11px;align-items:center;color:var(--ink);padding:6px 0;font-size:14px;line-height:1.5}
+.book-index a:hover{text-decoration:underline;color:var(--accent)}
+.book-index .num{font-weight:700}
+.chapter-section{scroll-margin-top:100px;margin:0 0 38px;padding:0 0 33px;border-bottom:1px solid var(--line)}
+.chapter-section:last-child{border-bottom:0}
+.chapter-heading{display:flex;align-items:baseline;gap:12px;color:var(--accent-dark);font-size:24px;line-height:1.4;font-weight:800;letter-spacing:-.05em;margin:0 0 21px}
+.chapter-heading .num{font-size:16px;color:var(--accent)}
+.chapter-body h3{font-size:18px;line-height:1.5;font-weight:750;margin-top:24px;margin-bottom:9px}
+.chapter-body h3:first-child{margin-top:0}
+.chapter-body p{margin-bottom:12px}
+.chapter-body .note,.chapter-body .answer,.chapter-body .diagram{border-radius:6px}
+.chapter-body .diagram{padding:19px 15px;background:white;margin:17px 0 21px}
+.chapter-body .note{padding:14px 16px}
+.chapter-body .meaning{font-size:14px;color:var(--muted)}
+.chapter-body .definition{font-size:16px}
+.worked{border:1px solid #d2e0ce;border-radius:7px;margin-top:22px;padding:17px 18px 18px;background:#fbfdf9}
+.worked-title{font-size:12px;color:var(--accent);font-weight:750;letter-spacing:.02em;margin-bottom:7px}
+.worked .ex-question{font-size:16px;margin:0 0 11px}
+.worked .steps{font-size:15px;margin:6px 0 12px}
+.worked .answer{padding:12px 13px;margin-top:11px;border-left:0;border-radius:5px}
+.reader-end{border-top:1px solid var(--line);font-size:13px;color:var(--muted);padding-top:20px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.top-link{border:0;background:white;text-decoration:none;color:var(--accent);font-size:13px;white-space:nowrap;font-weight:650;padding:7px}
+.unavailable{padding-top:5px;min-height:55vh}
+.unavailable p{color:var(--muted)}
+.unavailable button{border:1px solid var(--line);background:white;border-radius:6px;padding:11px 15px;color:var(--accent);font-weight:650;font-size:14px}
+@media(max-width:900px) and (min-width:701px){.book-layout{grid-template-columns:205px minmax(0,1fr)}.toc{padding-left:12px}.reader{padding:32px 30px 60px}}
+@media(max-width:700px){
+ .book-header-inner{min-height:64px;padding:12px 18px;gap:15px}
+ .book-title{font-size:25px;gap:7px}
+ .book-title small{font-size:13px}
+ .mobile-menu{display:inline-flex}
+ .book-layout{display:block;min-height:calc(100vh - 64px)}
+ .toc{position:fixed;z-index:40;top:0;bottom:0;left:0;width:min(83vw,310px);height:100dvh;padding:17px 16px 36px;background:#fff;transform:translateX(-105%);visibility:hidden;transition:transform .18s ease,visibility .18s;border-right:1px solid var(--line);box-shadow:5px 0 28px #17351b16}
+ body.menu-open .toc{transform:translateX(0);visibility:visible}
+ .toc-label{display:flex;justify-content:space-between;align-items:center;padding:3px 10px 7px;font-size:15px;color:var(--ink);letter-spacing:-.03em}
+ .close-toc{display:inline-block;background:none;border:0;font-size:24px;font-weight:400;line-height:1;padding:8px;color:var(--muted)}
+ .scrim{position:fixed;inset:0;z-index:35;background:rgba(19,36,45,.34);border:0;width:100%;height:100%;padding:0}
+ body.menu-open .scrim{display:block}
+ body.menu-open{overflow:hidden}
+ .unit-toggle{font-size:15px;min-height:50px;padding:14px 10px}
+ .lesson-button{font-size:14px}
+ .reader{padding:27px 20px 55px}
+ .chapter-heading{font-size:22px;gap:9px}
+ .page-title{font-size:32px}
+ .chapter-section{scroll-margin-top:80px;margin-bottom:30px;padding-bottom:27px}
+ .chapter-body .diagram{padding:15px 11px}
+ .worked{padding:15px 14px}
+}
+@media(max-width:350px){.reader{padding-left:15px;padding-right:15px}.book-title small{display:none}.chapter-heading{font-size:20px}.prime-grid{gap:4px}.prime-tile{padding:7px 3px}.prime-tile .dot{width:7px}.prime-tile .dot-row{gap:2px}.diagram .purchase-total{margin-left:0}}
+@media print{.toc,.mobile-menu,.scrim,.reader-end,.book-index{display:none!important}.book-header{position:static}.book-layout{display:block}.reader{padding:15px 0}.chapter-section{break-inside:avoid}}
+/* Show the lesson even when a mobile attachment preview does not run JavaScript. */
+@media(max-width:700px){body:not(.js-enabled) .mobile-menu{display:none}}
+
+/* Sage edition: project typography and concept-purpose callouts */
+:root{--sage:#5A7A60;--sage-mist:#D8EAD8;--ink:#262d28;--accent:#5A7A60;--accent-dark:#34563c;--pale:var(--sage-mist);--blue:var(--sage);--muted:#5c6b60}
+body{letter-spacing:0}
+.chapter-heading{letter-spacing:-.015em;color:var(--sage)}
+.chapter-body h3{letter-spacing:-.01em}
+.why-heading{margin:30px 0 14px}
+.why-label{position:relative;display:inline-block;background:var(--sage-mist);color:var(--accent-dark);font-weight:800;font-size:16px;line-height:1.45;border-radius:9px;padding:8px 15px;margin:0 0 10px}
+.why-label::after{content:"";position:absolute;left:15px;bottom:-5px;width:11px;height:11px;background:var(--sage-mist);transform:rotate(45deg);border-radius:1px}
+.chapter-body .why-heading h3{margin:7px 0 0;font-weight:750}
+.why-heading + p{margin-top:5px}
+.pill-more{display:inline-grid;place-content:center;min-width:20px;height:33px;color:var(--accent-dark);font-size:22px;font-weight:700;line-height:1;letter-spacing:.05em;flex-shrink:0}
+@media(max-width:700px){
+ body{font-size:20px;line-height:1.7;letter-spacing:0}
+ .reader{padding-left:20px;padding-right:20px}
+ .book-title{font-size:28px}
+ .page-title{font-size:30px;letter-spacing:-.02em}
+ .page-intro{font-size:18px;line-height:1.65;margin-bottom:26px}
+ .breadcrumb{font-size:14px}
+ .chapter-heading{font-size:24px;letter-spacing:-.015em;line-height:1.45;margin-bottom:20px}
+ .chapter-heading .num{font-size:17px}
+ .chapter-body h3{font-size:22px;line-height:1.5;letter-spacing:0;margin-top:29px;margin-bottom:12px}
+ .chapter-body p{margin-bottom:18px}
+ .chapter-body .definition,.chapter-body .meaning,.chapter-body .note,.chapter-body .answer{font-size:20px;line-height:1.7}
+ .chapter-body .meaning{font-weight:400;margin-bottom:10px}
+ .chapter-body .note,.chapter-body .answer{padding:15px 14px;margin:20px 0}
+ .chapter-body .diagram{margin:20px 0 25px;padding:15px 10px}
+ .caption{font-size:16px;line-height:1.6;margin-top:12px}
+ .formula{font-size:20px;line-height:1.7;margin:16px 0}
+ .array-item,.bag,.purchase-row,.multi > span:first-child{font-size:16px}
+ .multi{grid-template-columns:1fr;gap:5px;margin:10px 0 18px}
+ .multi .pills{gap:5px}
+ .pill{font-size:17px;min-width:33px;height:35px;padding:0 5px}
+ .pill-more{height:35px;min-width:16px;font-size:22px}
+ .set{font-size:14px;padding:8px 4px;overflow-wrap:anywhere}
+ .set b{font-size:15px;line-height:1.55}
+ .prime-tile{font-size:14px;padding:8px 4px;overflow-wrap:anywhere}
+ .prime-tile b{font-size:15px}
+ .prime-tile .dot-row{gap:2px;padding:2px}
+ .prime-tile .dot{width:7px;height:7px}
+ .worked{padding:16px 14px;margin-top:29px}
+ .worked-title{font-size:16px;margin-bottom:8px}
+ .worked .ex-question,.worked .steps,.worked .answer{font-size:20px;line-height:1.7}
+ .worked .steps{padding-left:23px}
+ .worked .steps li{padding:5px 0}
+ .worked .answer{margin:16px 0 0}
+ .why-heading{margin:33px 0 18px}
+ .why-label{font-size:19px;padding:8px 15px;margin-bottom:11px}
+ .chapter-body .why-heading h3{margin:6px 0 0;font-size:22px}
+ .book-index a{font-size:17px;padding:8px 0}
+ .book-index .num{font-size:14px}
+ .unit-toggle,.lesson-button{font-size:16px}
+ .reader-end{font-size:15px}
+}
+@media(max-width:350px){.reader{padding-left:15px;padding-right:15px}.chapter-heading{font-size:23px}.multi .pill{min-width:30px;padding:0 4px}.multi .pills{gap:4px}.set,.prime-tile{font-size:13px}.set b,.prime-tile b{font-size:14px}}
+</style></head>
+<body id="book-top">
+<header class="book-header"><div class="book-header-inner"><button class="mobile-menu" id="menu-toggle" aria-expanded="false" aria-controls="toc"><span class="hamburger" aria-hidden="true"><i></i><i></i><i></i></span>목차</button><div class="book-title"><span id="semester-title">중 1-1</span></div></div></header>
+<div class="book-layout">
+ <aside class="toc" id="toc" aria-label="중학교 1학년 단원 목차"><div class="toc-label">전체 목차<button class="close-toc" id="close-toc" aria-label="목차 닫기">×</button></div><div id="unit-list"><h2 class="semester-heading">1학기</h2><div class="unit"><button class="unit-toggle active" data-unit="0" aria-expanded="true" aria-controls="unit-lessons-0"><span class="arr" aria-hidden="true"></span><span>1. 소인수분해</span></button><div class="unit-lessons" id="unit-lessons-0" ><button class="lesson-button" data-lesson="lesson01" aria-current="page"><span class="lesson-no">Lesson 01</span>약수와 배수</button></div></div><div class="unit"><button class="unit-toggle " data-unit="1" aria-expanded="false" aria-controls="unit-lessons-1"><span class="arr" aria-hidden="true"></span><span>2. 정수와 유리수</span></button><div class="unit-lessons" id="unit-lessons-1" hidden><div class="pending-label">아직 정리 중인 단원이에요.</div></div></div><div class="unit"><button class="unit-toggle " data-unit="2" aria-expanded="false" aria-controls="unit-lessons-2"><span class="arr" aria-hidden="true"></span><span>3. 문자와 식</span></button><div class="unit-lessons" id="unit-lessons-2" hidden><div class="pending-label">아직 정리 중인 단원이에요.</div></div></div><div class="unit"><button class="unit-toggle " data-unit="3" aria-expanded="false" aria-controls="unit-lessons-3"><span class="arr" aria-hidden="true"></span><span>4. 좌표평면과 그래프</span></button><div class="unit-lessons" id="unit-lessons-3" hidden><div class="pending-label">아직 정리 중인 단원이에요.</div></div></div><h2 class="semester-heading">2학기</h2><div class="unit"><button class="unit-toggle " data-unit="4" aria-expanded="false" aria-controls="unit-lessons-4"><span class="arr" aria-hidden="true"></span><span>5. 기본도형</span></button><div class="unit-lessons" id="unit-lessons-4" hidden><div class="pending-label">아직 정리 중인 단원이에요.</div></div></div><div class="unit"><button class="unit-toggle " data-unit="5" aria-expanded="false" aria-controls="unit-lessons-5"><span class="arr" aria-hidden="true"></span><span>6. 평면도형과 입체도형</span></button><div class="unit-lessons" id="unit-lessons-5" hidden><div class="pending-label">아직 정리 중인 단원이에요.</div></div></div><div class="unit"><button class="unit-toggle " data-unit="6" aria-expanded="false" aria-controls="unit-lessons-6"><span class="arr" aria-hidden="true"></span><span>7. 통계</span></button><div class="unit-lessons" id="unit-lessons-6" hidden><div class="pending-label">아직 정리 중인 단원이에요.</div></div></div></div></aside>
+ <main class="reader" aria-label="개념 교재"><article class="page-inner" id="reader-content"><div class="breadcrumb">1. 소인수분해 <span aria-hidden="true"> / </span> Lesson 01</div><h1 class="page-title" id="page-heading">약수와 배수</h1><p class="page-intro">초등 수학과 연결하여 약수, 배수, 소인수의 의미를 알아보자.</p><div class="book-index" aria-label="이 레슨의 소제목"><a href="#section-0"><span class="num">01</span>약수와 배수</a><a href="#section-1"><span class="num">02</span>공약수와 최대공약수</a><a href="#section-2"><span class="num">03</span>공배수와 최소공배수</a><a href="#section-3"><span class="num">04</span>소수와 합성수</a><a href="#section-4"><span class="num">05</span>인수·소인수·소인수분해</a></div><section class="chapter-section" id="section-0"><h2 class="chapter-heading"><span class="num">01</span>약수와 배수</h2><div class="chapter-body"><h3>약수</h3><p class="meaning">약수(約數): 약(約)은 줄이거나 나눈다는 뜻으로 이해할 수 있어요.</p><p class="definition">어떤 자연수를 나누어떨어지게 하는 자연수.</p><p>12개의 구슬을 4개씩 묶으면 3묶음, 6개씩 묶으면 2묶음이 돼요. 남는 구슬이 없다면 나누어떨어진다고 해요.</p><div class="diagram"><div class="arrays"><div class="array-item"><div class="dot-row"><i class="dot "></i><i class="dot "></i><i class="dot "></i><i class="dot "></i></div><div class="dot-row"><i class="dot "></i><i class="dot "></i><i class="dot "></i><i class="dot "></i></div><div class="dot-row"><i class="dot "></i><i class="dot "></i><i class="dot "></i><i class="dot "></i></div><span>12 ÷ 4 = 3</span></div><div class="array-item"><div class="dot-row"><i class="dot "></i><i class="dot "></i><i class="dot "></i><i class="dot "></i><i class="dot "></i><i class="dot "></i></div><div class="dot-row"><i class="dot "></i><i class="dot "></i><i class="dot "></i><i class="dot "></i><i class="dot "></i><i class="dot "></i></div><span>12 ÷ 6 = 2</span></div></div><div class="caption">4와 6은 12를 남김없이 나눌 수 있어요.</div></div><p>곱해서 12가 되는 두 수를 짝지으면 약수를 빠짐없이 찾을 수 있어요.</p><div class="formula">12 = 1 × 12 = 2 × 6 = 3 × 4</div><div class="note"><b>12의 약수:</b> 1, 2, 3, 4, 6, 12</div><div class="divider"></div><h3>배수</h3><p class="meaning">배수(倍數): 배(倍)는 몇 배라는 뜻이에요.</p><p class="definition">어떤 자연수에 1, 2, 3, …을 곱하여 얻는 수.</p><div class="diagram"><div class="arrays"><div class="array-item"><div><div class="dot-row"><i class="dot "></i><i class="dot "></i><i class="dot "></i><i class="dot "></i></div></div><span>4 × 1 = 4</span></div><div class="array-item"><div><div class="dot-row"><i class="dot "></i><i class="dot "></i><i class="dot "></i><i class="dot "></i></div><div class="dot-row"><i class="dot "></i><i class="dot "></i><i class="dot "></i><i class="dot "></i></div></div><span>4 × 2 = 8</span></div><div class="array-item"><div><div class="dot-row"><i class="dot "></i><i class="dot "></i><i class="dot "></i><i class="dot "></i></div><div class="dot-row"><i class="dot "></i><i class="dot "></i><i class="dot "></i><i class="dot "></i></div><div class="dot-row"><i class="dot "></i><i class="dot "></i><i class="dot "></i><i class="dot "></i></div></div><span>4 × 3 = 12</span></div></div><div class="caption">4개씩 묶음을 계속 늘리면 4의 배수가 돼요.</div></div><div class="note"><b>4의 배수:</b> 4, 8, 12, 16, …<br>약수는 개수가 정해져 있지만 배수는 끝없이 늘어나요.</div><h3>약수와 배수의 관계</h3><div class="formula">12 = 4 × 3</div><p>같은 곱셈 관계를 서로 다른 방향에서 바라보면, 4는 12의 <strong>약수</strong>이고 12는 4의 <strong>배수</strong>예요.</p><div class="worked"><div class="worked-title">대표 예제</div><p class="ex-question">24의 약수를 모두 구해 보세요.</p><ol class="steps"><li>곱해서 24가 되는 두 수를 짝지어요.</li><li>1 × 24, 2 × 12, 3 × 8, 4 × 6</li><li>짝에 나온 수를 작은 수부터 정리해요.</li></ol><div class="answer"><b>정답</b><br>24의 약수: 1, 2, 3, 4, 6, 8, 12, 24</div></div></div></section><section class="chapter-section" id="section-1"><h2 class="chapter-heading"><span class="num">02</span>공약수와 최대공약수</h2><div class="chapter-body"><h3>공약수</h3><p class="meaning">공(公)은 공통이라는 뜻으로 이해하면 돼요.</p><p class="definition">두 수 이상에서 공통으로 들어 있는 약수.</p><p>12와 18의 약수를 나란히 놓고 비교해 보아요.</p><div class="diagram"><div class="set-grid"><div class="set">12에만 있는 약수<b>4, 12</b></div><div class="set shared">공통인 약수<b>1, 2, 3, 6</b></div><div class="set">18에만 있는 약수<b>9, 18</b></div></div><div class="caption">두 수를 모두 나누어떨어지게 하는 수를 찾는 거예요.</div></div><h3>최대공약수</h3><p class="meaning">최대(最大)는 가장 크다는 뜻이에요.</p><p class="definition">공약수 중 가장 큰 수.</p><div class="note">12와 18의 공약수는 1, 2, 3, 6이므로 <b>최대공약수는 6.</b></div><div class="why-heading"><span class="why-label">왜 필요할까?</span><h3>많은 친구에게 공평하게 나누기</h3></div><p>초록 구슬 12개와 노란 구슬 18개를 남김없이, 각 색깔별로 같은 개수씩 나누어 주려고 해요. 최대 몇 명의 친구에게 줄 수 있을까요?</p><div class="diagram"><div class="bags"><div class="bag"><div class="dotbox"><i class="dot "></i><i class="dot "></i></div><div class="dotbox"><i class="dot gold"></i><i class="dot gold"></i><i class="dot gold"></i></div>친구 1</div><div class="bag"><div class="dotbox"><i class="dot "></i><i class="dot "></i></div><div class="dotbox"><i class="dot gold"></i><i class="dot gold"></i><i class="dot gold"></i></div>친구 2</div><div class="bag"><div class="dotbox"><i class="dot "></i><i class="dot "></i></div><div class="dotbox"><i class="dot gold"></i><i class="dot gold"></i><i class="dot gold"></i></div>친구 3</div><div class="bag"><div class="dotbox"><i class="dot "></i><i class="dot "></i></div><div class="dotbox"><i class="dot gold"></i><i class="dot gold"></i><i class="dot gold"></i></div>친구 4</div><div class="bag"><div class="dotbox"><i class="dot "></i><i class="dot "></i></div><div class="dotbox"><i class="dot gold"></i><i class="dot gold"></i><i class="dot gold"></i></div>친구 5</div><div class="bag"><div class="dotbox"><i class="dot "></i><i class="dot "></i></div><div class="dotbox"><i class="dot gold"></i><i class="dot gold"></i><i class="dot gold"></i></div>친구 6</div></div><div class="caption">친구 6명에게 초록 구슬 2개, 노란 구슬 3개씩.</div></div><div class="answer"><b>최대 6명</b><br>12 ÷ 6 = 2, 18 ÷ 6 = 3<br>가능한 친구 수는 두 수의 공약수예요. 그중 가장 큰 수를 고르면 가장 많은 친구에게 공평하게 줄 수 있어요.</div><div class="worked"><div class="worked-title">대표 예제</div><p class="ex-question">사과 18개와 귤 24개를 남김없이 가장 많은 친구에게 나누어 주려고 해요. 각 종류를 같은 개수씩 받는 친구는 몇 명일까요?</p><ol class="steps"><li>18의 약수: 1, 2, 3, 6, 9, 18</li><li>24의 약수: 1, 2, 3, 4, 6, 8, 12, 24</li><li>공약수 1, 2, 3, 6 중 가장 큰 수는 6이에요.</li><li>18 ÷ 6 = 3, 24 ÷ 6 = 4</li></ol><div class="answer"><b>정답</b><br>최대 6명. 한 명당 사과 3개와 귤 4개.</div></div></div></section><section class="chapter-section" id="section-2"><h2 class="chapter-heading"><span class="num">03</span>공배수와 최소공배수</h2><div class="chapter-body"><h3>공배수</h3><p class="meaning">공(公)은 공통이라는 뜻으로 이해하면 돼요.</p><p class="definition">두 수 이상에서 공통으로 들어 있는 배수.</p><div class="diagram"><div class="multi"><span>4의 배수</span><div class="pills"><span class="pill ">4</span><span class="pill ">8</span><span class="pill on">12</span><span class="pill ">16</span><span class="pill ">20</span><span class="pill on">24</span><span class="pill-more" aria-label="계속 이어짐">…</span></div></div><div class="multi"><span>6의 배수</span><div class="pills"><span class="pill ">6</span><span class="pill on">12</span><span class="pill ">18</span><span class="pill on">24</span><span class="pill-more" aria-label="계속 이어짐">…</span></div></div><div class="caption">두 목록에 모두 나타나는 12, 24, …가 공배수예요.</div></div><div class="note">공배수는 계속 커지기 때문에 <b>가장 큰 공배수는 없어요.</b></div><h3>최소공배수</h3><p class="meaning">최소(最小)는 가장 작다는 뜻이에요.</p><p class="definition">공배수 중 가장 작은 수.</p><div class="note">4와 6의 공배수는 12, 24, 36, …이므로 <b>최소공배수는 12.</b></div><div class="why-heading"><span class="why-label">왜 필요할까?</span><h3>남는 물건 없이 적게 구입하기</h3></div><p>연필은 4자루씩, 지우개는 6개씩 묶어서 판매해요. 친구들에게 두 가지를 하나씩 나누어 주고 싶어요. 남는 물건이 없으려면 각각 최소 몇 개를 사야 할까요?</p><div class="diagram"><div class="purchase"><div class="purchase-row">연필 <span class="pack">4</span><span class="pack">4</span><span class="pack">4</span><span class="purchase-total">= 12자루</span></div><div class="purchase-row">지우개 <span class="pack">6</span><span class="pack">6</span><span class="purchase-total">= 12개</span></div></div><div class="caption">묶음을 쪼개지 않아도 두 물건의 수가 같아져요.</div></div><div class="answer"><b>연필 12자루, 지우개 12개</b><br>연필 3묶음, 지우개 2묶음을 사면 12명에게 하나씩 줄 수 있어요. 24개씩도 가능하지만 최소공배수인 12개씩을 사면 비용과 낭비를 줄일 수 있어요.</div><div class="worked"><div class="worked-title">대표 예제</div><p class="ex-question">공책은 4권씩, 스티커는 10장씩 묶어 팔아요. 친구에게 각각 하나씩 주고 남지 않으려면 최소 몇 개씩 사야 할까요?</p><ol class="steps"><li>공책의 가능한 수: 4, 8, 12, 16, 20, …</li><li>스티커의 가능한 수: 10, 20, 30, …</li><li>두 목록에서 처음 겹치는 수는 20이에요.</li><li>20 ÷ 4 = 5, 20 ÷ 10 = 2</li></ol><div class="answer"><b>정답</b><br>공책 20권(5묶음), 스티커 20장(2묶음).</div></div></div></section><section class="chapter-section" id="section-3"><h2 class="chapter-heading"><span class="num">04</span>소수와 합성수</h2><div class="chapter-body"><h3>소수(素數)</h3><p class="meaning">소(素): 바탕, 근본.</p><p class="definition">1보다 큰 자연수 중 약수가 1과 자기 자신뿐인 수.</p><p>2, 3, 5, 7, 11처럼 더 작은 두 자연수(둘 다 1보다 큰 수)의 곱으로 나타낼 수 없는 수예요.</p><h3>합성수(合成數)</h3><p class="meaning">합성(合成): 합하여 만듦.</p><p class="definition">1보다 큰 자연수 중 약수가 3개 이상인 수.</p><div class="diagram"><div class="prime-grid"><div class="prime-tile"><b>5 · 소수</b><div class="shape"><div class="dot-row"><i class="dot "></i><i class="dot "></i><i class="dot "></i><i class="dot "></i><i class="dot "></i></div></div>약수 1, 5</div><div class="prime-tile"><b>6 · 합성수</b><div class="shape"><div class="dot-row"><i class="dot "></i><i class="dot "></i><i class="dot "></i></div><div class="dot-row"><i class="dot "></i><i class="dot "></i><i class="dot "></i></div></div>약수 1, 2, 3, 6</div><div class="prime-tile"><b>1</b><div class="shape"><div class="dot-row"><i class="dot "></i></div></div>약수 1</div></div><div class="caption">5는 1×5, 6은 1×6과 2×3으로 묶을 수 있어요.</div></div><div class="note"><b>1은 소수도 합성수도 아니에요.</b><br>약수가 단 하나이기 때문이에요.<br>소수(素數)는 0.5 같은 소수(小數)와 다른 용어예요.</div></div></section><section class="chapter-section" id="section-4"><h2 class="chapter-heading"><span class="num">05</span>인수·소인수·소인수분해</h2><div class="chapter-body"><h3>인수(因數)</h3><p class="meaning">인(因): 원인, 요인.</p><p class="definition">곱셈으로 어떤 수를 나타낼 때 그 곱을 이루는 수.</p><p>자연수의 자연수 인수는 약수와 같아요. 12를 곱셈으로 나타내 볼까요?</p><div class="formula">12 = 1 × 12 = 2 × 6 = 3 × 4</div><h3>소인수(素因數)</h3><p class="meaning">소수인 인수라는 뜻이에요.</p><p class="definition">인수 중 소수인 것.</p><div class="diagram"><div class="pills"><span class="pill ">1</span><span class="pill on">2</span><span class="pill on">3</span><span class="pill ">4</span><span class="pill ">6</span><span class="pill ">12</span></div><div class="caption">12의 인수 중 소수인 2와 3만 골라요.</div></div><h3>소인수분해(素因數分解)</h3><p class="meaning">분해(分解): 나누어 풀어냄.</p><p class="definition">1보다 큰 자연수를 소인수들의 곱으로 나타내는 것.</p><div class="diagram"><div class="tree" role="img" aria-label="12를 2와 6으로, 6을 2와 3으로 분해"><div class="node" style="grid-area:1 / 2 / 2 / 4">12</div><div class="branch" style="grid-area:2 / 1 / 3 / 5"></div><div class="node prime" style="grid-area:3 / 1 / 4 / 3">2</div><div class="node" style="grid-area:3 / 3 / 4 / 5">6</div><div class="branch" style="grid-area:4 / 3 / 5 / 5"></div><div class="node prime" style="grid-area:5 / 3 / 6 / 4">2</div><div class="node prime" style="grid-area:5 / 4 / 6 / 5">3</div></div><div class="formula">12 = 2 × 6 = 2 × 2 × 3</div><div class="caption">초록 원은 더 이상 1보다 큰 두 수의 곱으로 분해할 수 없는 소수예요.</div></div><div class="answer"><div><b>12의 소인수: 2, 3 (총 2개)</b></div><div><b>12의 소인수분해: 12 = 2 × 2 × 3</b></div>소인수는 반복되어도 한 번만 써요. 소인수분해는 반복되는 수까지 모두 곱해야 해요.</div><div class="why-heading"><span class="why-label">왜 필요할까?</span></div><p>수를 이루는 소수들을 알아내면 약수와 약수의 개수를 체계적으로 구할 수 있어요. 다음 진도에서 그 방법을 더 자세히 배울 거예요.</p><div class="worked"><div class="worked-title">대표 예제</div><p class="ex-question">18을 소인수분해하고 소인수를 구해 보자.</p><div class="formula">18 = 2 × 9 = 2 × 3 × 3</div><div class="answer"><b>18의 소인수: 2, 3 (총 2개)</b><br><b>18의 소인수분해: 18 = 2 × 3 × 3</b></div></div></div></section><div class="reader-end"><span>Lesson 01 · 약수와 배수</span><a class="top-link" href="#book-top">맨 위로 ↑</a></div></article></main>
+</div>
+<button class="scrim" id="scrim" aria-label="목차 닫기"></button>
+<script>
+const dots=(n,cls='')=>Array.from({length:n},()=>'<i class="dot '+cls+'"></i>').join('');
+const row=(n)=>'<div class="dot-row">'+dots(n)+'</div>';
+const arr=(r,c)=>Array.from({length:r},()=>row(c)).join('');
+const pills=(list,selected=[],continues=false)=>'<div class="pills">'+list.map(n=>'<span class="pill '+(selected.includes(n)?'on':'')+'">'+n+'</span>').join('')+(continues?'<span class="pill-more" aria-label="계속 이어짐">…</span>':'')+'</div>';
+const diagram=(body,caption='')=>'<div class="diagram">'+body+(caption?'<div class="caption">'+caption+'</div>':'')+'</div>';
+const note=(s)=>'<div class="note">'+s+'</div>';
+const why=(title='')=>'<div class="why-heading"><span class="why-label">왜 필요할까?</span>'+(title?'<h3>'+title+'</h3>':'')+'</div>';
+const answer=(s)=>'<div class="answer">'+s+'</div>';
+const tree=()=>'<div class="tree" role="img" aria-label="12를 2와 6으로, 6을 2와 3으로 분해"><div class="node" style="grid-area:1 / 2 / 2 / 4">12</div><div class="branch" style="grid-area:2 / 1 / 3 / 5"></div><div class="node prime" style="grid-area:3 / 1 / 4 / 3">2</div><div class="node" style="grid-area:3 / 3 / 4 / 5">6</div><div class="branch" style="grid-area:4 / 3 / 5 / 5"></div><div class="node prime" style="grid-area:5 / 3 / 6 / 4">2</div><div class="node prime" style="grid-area:5 / 4 / 6 / 5">3</div></div>';
+const shares=()=>'<div class="bags">'+Array.from({length:6},(_,i)=>'<div class="bag"><div class="dotbox">'+dots(2)+'</div><div class="dotbox">'+dots(3,'gold')+'</div>친구 '+(i+1)+'</div>').join('')+'</div>';
+const concepts=[
+{title:'약수와 배수',body:
+'<h3>약수</h3><p class="meaning">약수(約數): 약(約)은 줄이거나 나눈다는 뜻으로 이해할 수 있어요.</p><p class="definition">어떤 자연수를 나누어떨어지게 하는 자연수.</p><p>12개의 구슬을 4개씩 묶으면 3묶음, 6개씩 묶으면 2묶음이 돼요. 남는 구슬이 없다면 나누어떨어진다고 해요.</p>'+
+diagram('<div class="arrays"><div class="array-item">'+arr(3,4)+'<span>12 ÷ 4 = 3</span></div><div class="array-item">'+arr(2,6)+'<span>12 ÷ 6 = 2</span></div></div>','4와 6은 12를 남김없이 나눌 수 있어요.')+
+'<p>곱해서 12가 되는 두 수를 짝지으면 약수를 빠짐없이 찾을 수 있어요.</p><div class="formula">12 = 1 × 12 = 2 × 6 = 3 × 4</div>'+note('<b>12의 약수:</b> 1, 2, 3, 4, 6, 12')+
+'<div class="divider"></div><h3>배수</h3><p class="meaning">배수(倍數): 배(倍)는 몇 배라는 뜻이에요.</p><p class="definition">어떤 자연수에 1, 2, 3, …을 곱하여 얻는 수.</p>'+
+diagram('<div class="arrays">'+[1,2,3].map(k=>'<div class="array-item"><div>'+arr(k,4)+'</div><span>4 × '+k+' = '+(4*k)+'</span></div>').join('')+'</div>','4개씩 묶음을 계속 늘리면 4의 배수가 돼요.')+
+note('<b>4의 배수:</b> 4, 8, 12, 16, …<br>약수는 개수가 정해져 있지만 배수는 끝없이 늘어나요.')+
+'<h3>약수와 배수의 관계</h3><div class="formula">12 = 4 × 3</div><p>같은 곱셈 관계를 서로 다른 방향에서 바라보면, 4는 12의 <strong>약수</strong>이고 12는 4의 <strong>배수</strong>예요.</p>'},
+{title:'공약수와 최대공약수',body:
+'<h3>공약수</h3><p class="meaning">공(公)은 공통이라는 뜻으로 이해하면 돼요.</p><p class="definition">두 수 이상에서 공통으로 들어 있는 약수.</p><p>12와 18의 약수를 나란히 놓고 비교해 보아요.</p>'+
+diagram('<div class="set-grid"><div class="set">12에만 있는 약수<b>4, 12</b></div><div class="set shared">공통인 약수<b>1, 2, 3, 6</b></div><div class="set">18에만 있는 약수<b>9, 18</b></div></div>','두 수를 모두 나누어떨어지게 하는 수를 찾는 거예요.')+
+'<h3>최대공약수</h3><p class="meaning">최대(最大)는 가장 크다는 뜻이에요.</p><p class="definition">공약수 중 가장 큰 수.</p>'+note('12와 18의 공약수는 1, 2, 3, 6이므로 <b>최대공약수는 6.</b>')+
+why('많은 친구에게 공평하게 나누기')+'<p>초록 구슬 12개와 노란 구슬 18개를 남김없이, 각 색깔별로 같은 개수씩 나누어 주려고 해요. 최대 몇 명의 친구에게 줄 수 있을까요?</p>'+
+diagram(shares(),'친구 6명에게 초록 구슬 2개, 노란 구슬 3개씩.')+
+answer('<b>최대 6명</b><br>12 ÷ 6 = 2, 18 ÷ 6 = 3<br>가능한 친구 수는 두 수의 공약수예요. 그중 가장 큰 수를 고르면 가장 많은 친구에게 공평하게 줄 수 있어요.')},
+{title:'공배수와 최소공배수',body:
+'<h3>공배수</h3><p class="meaning">공(公)은 공통이라는 뜻으로 이해하면 돼요.</p><p class="definition">두 수 이상에서 공통으로 들어 있는 배수.</p>'+
+diagram('<div class="multi"><span>4의 배수</span>'+pills([4,8,12,16,20,24],[12,24],true)+'</div><div class="multi"><span>6의 배수</span>'+pills([6,12,18,24],[12,24],true)+'</div>','두 목록에 모두 나타나는 12, 24, …가 공배수예요.')+
+note('공배수는 계속 커지기 때문에 <b>가장 큰 공배수는 없어요.</b>')+
+'<h3>최소공배수</h3><p class="meaning">최소(最小)는 가장 작다는 뜻이에요.</p><p class="definition">공배수 중 가장 작은 수.</p>'+note('4와 6의 공배수는 12, 24, 36, …이므로 <b>최소공배수는 12.</b>')+
+why('남는 물건 없이 적게 구입하기')+'<p>연필은 4자루씩, 지우개는 6개씩 묶어서 판매해요. 친구들에게 두 가지를 하나씩 나누어 주고 싶어요. 남는 물건이 없으려면 각각 최소 몇 개를 사야 할까요?</p>'+
+diagram('<div class="purchase"><div class="purchase-row">연필 <span class="pack">4</span><span class="pack">4</span><span class="pack">4</span><span class="purchase-total">= 12자루</span></div><div class="purchase-row">지우개 <span class="pack">6</span><span class="pack">6</span><span class="purchase-total">= 12개</span></div></div>','묶음을 쪼개지 않아도 두 물건의 수가 같아져요.')+
+answer('<b>연필 12자루, 지우개 12개</b><br>연필 3묶음, 지우개 2묶음을 사면 12명에게 하나씩 줄 수 있어요. 24개씩도 가능하지만 최소공배수인 12개씩을 사면 비용과 낭비를 줄일 수 있어요.')},
+{title:'소수와 합성수',body:
+'<h3>소수(素數)</h3><p class="meaning">소(素): 바탕, 근본.</p><p class="definition">1보다 큰 자연수 중 약수가 1과 자기 자신뿐인 수.</p><p>2, 3, 5, 7, 11처럼 더 작은 두 자연수(둘 다 1보다 큰 수)의 곱으로 나타낼 수 없는 수예요.</p><h3>합성수(合成數)</h3><p class="meaning">합성(合成): 합하여 만듦.</p><p class="definition">1보다 큰 자연수 중 약수가 3개 이상인 수.</p>'+
+diagram('<div class="prime-grid"><div class="prime-tile"><b>5 · 소수</b><div class="shape">'+arr(1,5)+'</div>약수 1, 5</div><div class="prime-tile"><b>6 · 합성수</b><div class="shape">'+arr(2,3)+'</div>약수 1, 2, 3, 6</div><div class="prime-tile"><b>1</b><div class="shape">'+arr(1,1)+'</div>약수 1</div></div>','5는 1×5, 6은 1×6과 2×3으로 묶을 수 있어요.')+
+note('<b>1은 소수도 합성수도 아니에요.</b><br>약수가 단 하나이기 때문이에요.<br>소수(素數)는 0.5 같은 소수(小數)와 다른 용어예요.')},
+{title:'인수·소인수·소인수분해',body:
+'<h3>인수(因數)</h3><p class="meaning">인(因): 원인, 요인.</p><p class="definition">곱셈으로 어떤 수를 나타낼 때 그 곱을 이루는 수.</p><p>자연수의 자연수 인수는 약수와 같아요. 12를 곱셈으로 나타내 볼까요?</p><div class="formula">12 = 1 × 12 = 2 × 6 = 3 × 4</div><h3>소인수(素因數)</h3><p class="meaning">소수인 인수라는 뜻이에요.</p><p class="definition">인수 중 소수인 것.</p>'+
+diagram(pills([1,2,3,4,6,12],[2,3]),'12의 인수 중 소수인 2와 3만 골라요.')+
+'<h3>소인수분해(素因數分解)</h3><p class="meaning">분해(分解): 나누어 풀어냄.</p><p class="definition">1보다 큰 자연수를 소인수들의 곱으로 나타내는 것.</p>'+
+diagram(tree()+'<div class="formula">12 = 2 × 6 = 2 × 2 × 3</div>','초록 원은 더 이상 1보다 큰 두 수의 곱으로 분해할 수 없는 소수예요.')+
+answer('<div><b>12의 소인수: 2, 3 (총 2개)</b></div><div><b>12의 소인수분해: 12 = 2 × 2 × 3</b></div>소인수는 반복되어도 한 번만 써요. 소인수분해는 반복되는 수까지 모두 곱해야 해요.')+
+why()+'<p>수를 이루는 소수들을 알아내면 약수와 약수의 개수를 체계적으로 구할 수 있어요. 다음 진도에서 그 방법을 더 자세히 배울 거예요.</p>'}
+];
+const examples=[
+{title:'약수를 빠짐없이 구하기',q:'24의 약수를 모두 구해 보세요.',steps:['곱해서 24가 되는 두 수를 짝지어요.','1 × 24, 2 × 12, 3 × 8, 4 × 6','짝에 나온 수를 작은 수부터 정리해요.'],a:'24의 약수: 1, 2, 3, 4, 6, 8, 12, 24'},
+{title:'최대공약수로 공평하게 나누기',q:'사과 18개와 귤 24개를 남김없이 가장 많은 친구에게 나누어 주려고 해요. 각 종류를 같은 개수씩 받는 친구는 몇 명일까요?',steps:['18의 약수: 1, 2, 3, 6, 9, 18','24의 약수: 1, 2, 3, 4, 6, 8, 12, 24','공약수 1, 2, 3, 6 중 가장 큰 수는 6이에요.','18 ÷ 6 = 3, 24 ÷ 6 = 4'],a:'최대 6명. 한 명당 사과 3개와 귤 4개.'},
+{title:'최소공배수로 필요한 양 구하기',q:'공책은 4권씩, 스티커는 10장씩 묶어 팔아요. 친구에게 각각 하나씩 주고 남지 않으려면 최소 몇 개씩 사야 할까요?',steps:['공책의 가능한 수: 4, 8, 12, 16, 20, …','스티커의 가능한 수: 10, 20, 30, …','두 목록에서 처음 겹치는 수는 20이에요.','20 ÷ 4 = 5, 20 ÷ 10 = 2'],a:'공책 20권(5묶음), 스티커 20장(2묶음).'},
+{title:'소수와 합성수 구분하기',q:'1, 5, 6 중에서 소수와 합성수를 찾아 보세요.',steps:['1의 약수는 1 하나예요.','5의 약수는 1, 5 두 개예요.','6의 약수는 1, 2, 3, 6 네 개예요.'],a:'소수는 5, 합성수는 6. 1은 어느 쪽도 아니에요.'},
+{title:'소인수와 소인수분해 구분하기',q:'12를 소인수분해하고 소인수를 구해 보세요.',visual:diagram(tree()),steps:['12 = 2 × 6에서 2는 소수지만 6은 합성수예요.','6 = 2 × 3으로 한 번 더 분해해요.','2, 2, 3은 모두 소수이므로 분해를 끝내요.'],a:'12의 소인수: 2, 3 (총 2개)<br>12의 소인수분해: 12 = 2 × 2 × 3'}
+];
+
+const units=[
+ {name:'소인수분해',semester:1,lessons:[{id:'lesson01',name:'약수와 배수',number:'Lesson 01'}]},
+ {name:'정수와 유리수',semester:1,lessons:[]},
+ {name:'문자와 식',semester:1,lessons:[]},
+ {name:'좌표평면과 그래프',semester:1,lessons:[]},
+ {name:'기본도형',semester:2,lessons:[]},
+ {name:'평면도형과 입체도형',semester:2,lessons:[]},
+ {name:'통계',semester:2,lessons:[]}
+];
+const num=i=>String(i+1).padStart(2,'0');
+const byId=id=>document.getElementById(id);
+const toc=byId('unit-list'), reader=byId('reader-content'), title=byId('semester-title');
+let activeUnit=0, activeLesson='lesson01', opened=new Set([0]);
+function renderTOC(){
+ toc.innerHTML=units.map((u,i)=>(i===0||u.semester!==units[i-1].semester?'<h2 class="semester-heading">'+u.semester+'학기</h2>':'')+
+ '<div class="unit"><button class="unit-toggle '+(i===activeUnit?'active':'')+'" data-unit="'+i+'" aria-expanded="'+opened.has(i)+'" aria-controls="unit-lessons-'+i+'"><span class="arr" aria-hidden="true"></span><span>'+(i+1)+'. '+u.name+'</span></button><div class="unit-lessons" id="unit-lessons-'+i+'" '+(opened.has(i)?'':'hidden')+'>'+
+ (u.lessons.length?u.lessons.map(l=>'<button class="lesson-button" data-lesson="'+l.id+'" aria-current="'+(l.id===activeLesson?'page':'false')+'"><span class="lesson-no">'+l.number+'</span>'+l.name+'</button>').join(''):'<div class="pending-label">아직 정리 중인 단원이에요.</div>')+'</div></div>').join('');
+}
+function worked(i){
+ const e=examples[i];
+ return '<div class="worked"><div class="worked-title">대표 예제</div><p class="ex-question">'+e.q+'</p>'+
+ '<ol class="steps">'+e.steps.map(s=>'<li>'+s+'</li>').join('')+'</ol><div class="answer"><b>정답</b><br>'+e.a+'</div></div>';
+}
+function renderLesson(){
+ reader.innerHTML='<div class="breadcrumb">1. 소인수분해 <span aria-hidden="true"> / </span> Lesson 01</div><h1 class="page-title" id="page-heading">약수와 배수</h1><p class="page-intro">초등 수학과 연결하여 약수, 배수, 소인수의 의미를 알아보자.</p>'+
+ '<div class="book-index" aria-label="이 레슨의 소제목">'+concepts.map((c,i)=>'<a href="#section-'+i+'"><span class="num">'+num(i)+'</span>'+c.title+'</a>').join('')+'</div>'+
+ concepts.map((c,i)=>'<section class="chapter-section" id="section-'+i+'"><h2 class="chapter-heading"><span class="num">'+num(i)+'</span>'+c.title+'</h2><div class="chapter-body">'+c.body+(i<3?worked(i):'')+(i===4?'<div class="worked"><div class="worked-title">대표 예제</div><p class="ex-question">18을 소인수분해하고 소인수를 구해 보자.</p><div class="formula">18 = 2 × 9 = 2 × 3 × 3</div>'+answer('<b>18의 소인수: 2, 3 (총 2개)</b><br><b>18의 소인수분해: 18 = 2 × 3 × 3</b>')+'</div>':'')+'</div></section>').join('')+
+ '<div class="reader-end"><span>Lesson 01 · 약수와 배수</span><a class="top-link" href="#book-top">맨 위로 ↑</a></div>';
+}
+function renderPending(i){
+ const u=units[i];
+ reader.innerHTML='<div class="breadcrumb">'+(i+1)+'. '+u.name+'</div><div class="unavailable"><h1 class="page-title" id="page-heading">'+u.name+'</h1><p>이 단원의 개념 교재는 다음 진도에 맞춰 추가할 예정이에요.</p><button id="return-lesson">Lesson 01로 돌아가기</button></div>';
+}
+function chooseUnit(i,keepMenu=false){
+ if(!Number.isInteger(i)||!units[i])return;
+ activeUnit=i;activeLesson=i===0?'lesson01':null;opened.add(i);
+ title.textContent='중 1-'+units[i].semester;
+ if(i===0)renderLesson();else renderPending(i);
+ renderTOC();window.scrollTo({top:0,behavior:'auto'});
+ if(!keepMenu)closeMenu();
+}
+function menuOpen(){document.body.classList.add('menu-open');byId('menu-toggle').setAttribute('aria-expanded','true');byId('close-toc').focus();}
+function closeMenu(){const wasOpen=document.body.classList.contains('menu-open');document.body.classList.remove('menu-open');byId('menu-toggle').setAttribute('aria-expanded','false');if(wasOpen)byId('menu-toggle').focus();}
+toc.addEventListener('click',e=>{
+ const lesson=e.target.closest('[data-lesson]');if(lesson){chooseUnit(0);return;}
+ const unit=e.target.closest('[data-unit]');if(!unit)return;
+ const i=Number(unit.dataset.unit);
+ if(i===activeUnit&&opened.has(i)){opened.delete(i);renderTOC();return;}
+ chooseUnit(i, i===0);
+});
+reader.addEventListener('click',e=>{if(e.target.closest('#return-lesson'))chooseUnit(0);});
+byId('menu-toggle').addEventListener('click',()=>document.body.classList.contains('menu-open')?closeMenu():menuOpen());
+byId('close-toc').addEventListener('click',closeMenu);byId('scrim').addEventListener('click',closeMenu);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
+window.addEventListener('resize',()=>{if(window.innerWidth>700)closeMenu()});
+document.body.classList.add('js-enabled');
+renderTOC();renderLesson();
+</script></body></html>
